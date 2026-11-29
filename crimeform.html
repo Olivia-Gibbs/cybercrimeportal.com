@@ -178,38 +178,82 @@
           <div class="invalid-feedback"></div>
         </div>
 
+<!-- Category -->
+  <div class="mb-3">
+          <label for="status" class="form-label">Category</label>
+          <select class="form-select" id="category"></select>
+            <option value="">Choose...</option>
+            <option>Digital Device</option>
+            <option>Network/IP Address</option>
+            <option>Communication/Social Media</option>
+            <option>Expert Tesitmony/Cloud Based</option>
+          </select>
+          <div class="invalid-feedback"></div>
+        </div>
+
+<!-- Origin Details -->
+   <div class="mb-3">
+          <label for="originDetails" class="form-label">Origin Details</label>
+          <textarea class="form-control" id="originDetails"></textarea>
+          <div class="invalid-feedback"></div>
+          <div class="form-text" id="count-originDetails"></div>
+        </div>
+
+<!-- Collector -->
+  <div class="mb-3">
+          <label for="collector" class="form-label">Collector</label>
+          <input type="text" class="form-control" id="collector">
+          <div class="invalid-feedback"></div>
+        </div>
+
+<!-- Collection Method -->
+    <div class="mb-3">
+          <label for="collectionMethod" class="form-label">Collection Method</label>
+          <textarea class="form-control" id="collectionMethod"></textarea>
+          <div class="invalid-feedback"></div>
+          <div class="form-text" id="count-collectionMethod"></div>
+        </div>
+
+<!-- Chain of Custody -->
+        <div class="mb-3">
+          <label for="chainOfCustody" class="form-label">Chain of Custody</label>
+          <textarea class="form-control" id="chainOfCustody"></textarea>
+          <div class="invalid-feedback"></div>
+          <div class="form-text" id="count-chainOfCustody"></div>
+        </div>
+
+<!-- Description -->
+  <div class="mb-3">
+          <label for="evDescription" class="form-label">Description</label>
+          <textarea class="form-control" id="evDescription"></textarea>
+          <div class="invalid-feedback"></div>
+          <div class="form-text" id="count-evDescription"></div>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Submit</button>
+      </form>
+    </section>
+
+<!-- Evidence Confirmation -->
+   <section id="evidenceConfirmation" class="d-none">
+      <div class="alert alert-success">Congratulations you added new evidence! Here is your upgraded case</div>
+      <p id="upgradedCaseParagraph" class="mb-3"></p>
+      <ul id="evidenceList" class="mb-4"></ul>
+      <p>
+        If you would like to add more please click the Add More button. If you want to save your
+        information click the download button. If you would like to go to a new case form select new case.
+      </p>
+      <div class="btn-group mt-3">
+        <button type="button" class="btn btn-secondary" id="addMoreBtn">Add More Evidence</button>
+        <button type="button" class="btn btn-success" id="downloadBtn2">Download</button>
+        <button type="button" class="btn btn-outline-primary" id="newCaseBtn2">New Case</button>
+      </div>
+    </section>
  </div>
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+   <script src="script.js"></script>
+</body>
+</html>
 
 
 <script>
