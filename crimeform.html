@@ -17,13 +17,15 @@
     <a class="visually-hidden-focusable" href="#main-content">Skip to main content</a>  
 <div id="nav-placeholder"></div>
 
-<div class="container py-5" style="max-width: 800px;">
+ 
+<main id="main-content" class="container py-5" style="max-width: 800px;">
+  <h1 class="text-center mb-4">Cyber Crime Case Forms</h1>
 
 <!-- Case form -->
     <section id="caseForm">
       <h2 class="text-center mb-3" id="caseFormTitle">Case Form</h2>
       <div class="text-center mb-4">
-        <img src="images/detective.jpg "alt =  "   Dective shdaow with a white background"  class="img-fluid" style="max-height: 200px;">
+        <img src="images/detective.jpg "alt =  "   Dective shilhouette on white background"  class="img-fluid" style="max-height: 200px;">
       </div>
 
  <form id="caseFormElement" novalidate>
@@ -36,14 +38,14 @@
         </div>
 <!-- Case ID -->
  <div class ="mb-3">
-    <label for = "caseID" class ="form-label">Case Id </label>
+    <label for = "caseId" class ="form-label">Case Id </label>
     <input type ="text" class = "form-contorl" id="caseId">
     <div class="invalid-feedback"></div>
  </div>
 
  <!-- Classification -->
  <div class="mb-3">
-    <label for="classifcation" class="form-label"> Classification</label>
+    <label for="classification"class="form-label"> Classification</label>
       <select class="form-select" id="classification">
             <option value="">Choose...</option>
             <option>Hacking</option>
@@ -77,7 +79,7 @@
 
 <!-- Status -->
     <div class="mb-3">
-          <label for="status" class="form-label">status</label>
+          <label for="status" class="form-label">Status</label>
           <select class="form-select" id="status">
             <option value="">Choose...</option>
             <option>New</option>
@@ -180,7 +182,7 @@
 
 <!-- Category -->
   <div class="mb-3">
-          <label for="status" class="form-label">Category</label>
+          <label for="category" class=  "form-label">Category</label>
           <select class="form-select" id="category"></select>
             <option value="">Choose...</option>
             <option>Digital Device</option>
@@ -250,6 +252,8 @@
       </div>
     </section>
  </div>
+
+ </main>
 
    <script src="script.js"></script>
 </body>
