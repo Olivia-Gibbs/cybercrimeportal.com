@@ -6,7 +6,7 @@ const CASE_ID_MIN = 4, CASE_ID_MAX = 15;
 
 const textareaLimits = [
     {id: "caseNotes", min:1, max: 20} ,
-    {id: "orignDetails", min: 1, max: 10} ,
+    {id: "originDetails", min: 1, max: 10} ,
     {id: "collectionMethod", min: 1, max: 15} ,
     {id: "chainOfCustody", min: 1, max: 20} ,
     {id: "evDescription", min: 1, max: 10}
@@ -25,8 +25,8 @@ function $(id) {
 }
 
 //==== This function helps with all the responses on the forms that need letters only inputs ====
-function isLettersOnly (text) {
-    return /^{A-Za-z]+$/.test(text);
+function isLettersOnly(text) {
+  return /^[A-Za-z]+$/.test(text);
 }
 
 //==== This function helps with all the responses on the forms that need numbers only responses ====
@@ -36,12 +36,12 @@ function isNumbersOnly (text) {
 
 //==== This function splits a string by newline characters to return the total number of lines it contains ====
 function countLines(text) {
-    return text.split("/n"),length;
+    return text.split("\n").length
 }
 
 //==== This function marks an input field as invalid and displays a custom error message ====
 function showError (field, message) {
-    field.classlist.add("is-invalid");
+    field.classList.add("is-invalid");
     field.parentElement.querySelector(".invalid-feedback").textContent = message;
 }
 
@@ -77,9 +77,9 @@ function getLimits(id) {
 function checkLineRange (box, minLines,maxLines) {
     const value= box.value;
     const lines= countLines (value);
-    if (value,trim()=== ""|| lines <minLines) {
+    if (value.trim()=== ""|| lines <minLines) {
         showError (box, "Please enter at least " +minLines + " line(s).");
-        retunrfalse;
+        return false;
     }else if (lines > maxLines) {
     showError(box, "Maximum " + maxLines + " lines.");
     return false;
@@ -166,12 +166,12 @@ if (caseId === "" || !isNumbersOnly(caseId)) {
     showError($("caseId"), "Must be 4 to 15 digits.");
     isValid = false;
 } else {
-    clearError($("caseID"));
+	clearError($("caseId"))
 }
 
 //==== Part Three: Classifcation ===
 if ($("classification").value === "") {
-    showError($("classifcation"), "Please choose a classification.");
+    showError($("classifi cation"), "Please choose a classification.");
     isValid = false;
 } else {
     clearError($("classification"));
@@ -195,7 +195,7 @@ if($("classification").value === "Other" && $("otherText").value.trim()=== "") {
 
 //==== Part Five: Agent Name ===
 const agentName = $("agentName").value.trim();
-if (agentNamee === "" || !isLettersOnly(agentName)) {
+if (agentName === "" || !isLettersOnly(agentName)) {
     showError($("agentName"), "Use letters only.");
     isValid = false;
 } else {
@@ -210,14 +210,16 @@ if (agentNamee === "" || !isLettersOnly(agentName)) {
 
 
 function buildCaseParagraph(caseData) {
-    letcrimeType = caseData.classification;
-    if(crimeType === "Other") {
-        crimeType = caseData.otherText;
-    }
-    return "Case" + caseData.name + "(ID " + caseData.id + ") is a " + crimeType +
-    "case marked" + caseData.severity + "severity with a status of " +
-    caseData.status + ". It was added by Agent" + caseData.agentName +
-    ".Notes: " + caseData.notes;
+   let crimeType = caseData.classification;
+  if (crimeType === "Other") {
+    crimeType = caseData.otherText;
+  }
+  return (
+    "Case " + caseData.name + " (ID " + caseData.id + ") is a " + crimeType +
+    " case marked " + caseData.severity + " severity with a status of " +
+    caseData.status + ". It was added by Agent " + caseData.agentName +
+    ". Notes: " + caseData.notes
+  );
 }
 
 $("caseFormElement").addEventListener("submit", function (event) {
@@ -245,15 +247,17 @@ $("caseFormElement").addEventListener("submit", function (event) {
 
 // ==== Evidence Form ==== 
 function validateEvidenceForm() {
-    let isValid = true;
-    ["submitterName", "artifactName", "collector"].forEach(function (id) {
-        const value = $ (id).value.trim();
-        if (value === ""|| !isLettersOnly(value)) {
-            showError($(id), "Use letters only.");
-            isValid= false;
-        } else {
-            clearError($(id));
-        }})
+  let isValid = true;
+
+  ["submitterName", "artifactName", "collector"].forEach(function (id) {
+    const value = $(id).value.trim();
+    if (value === "" || !isLettersOnly(value)) {
+      showError($(id), "Use letters only.");
+      isValid = false;
+    } else {
+      clearError($(id));
+    }
+  });
      
 
 //==== Date ====
@@ -276,7 +280,7 @@ function validateEvidenceForm() {
   }
 
 //==== Arifcat ID ====
-if ($("artifactID").value.trim()=== "") { 
+if ($("artifactId").value.trim()=== "") { 
     showError($("artifactID"), "Please enter an Artifact ID."); 
     isValid = false;
 } else { 
@@ -351,11 +355,11 @@ $("evidenceFormElement").addEventListener("submit", function (event) {
 
 //==== Buttons ===
 function newCase () {
-    cureentCase = {}; 
+    currentCase= {}; 
     $("caseFormElement").reset();
     clearAllErrors ();
     resetCounters ();
-    $("otherBox").classlist.add("d-none");
+    $("otherBox").classList.add("d-none");
     showScreen("caseForm");
 }
 
@@ -368,29 +372,30 @@ $("downloadBtn2").addEventListener("click", downloadFile);
 
 // ==== The Downloader ===
 function buildCaseText(caseData) {
-  if (!caseData.name) {
-    return "";
-  }
-  let text = buildCaseParagraph(caseData);
-  if (caseData.evidence.length > 0) {
-    text += "\n\nEvidence:";
-    caseData.evidence.forEach(function (item, index) {
-      text += "\n\nEvidence " + (index + 1) + ":";
-      text += "\nSubmitter Name: " + item.submitterName;
-      text += "\nDate: " + item.date;
-      text += "\nTime: " + item.time;
-      text += "\nName of Artifact: " + item.artifactName;
-      text += "\nArtifact ID: " + item.artifactId;
-      text += "\nCategory: " + item.category;
-      text += "\nOrigin Details: " + item.originDetails;
-      text += "\nCollector: " + item.collector;
-      text += "\nCollection Method: " + item.collectionMethod;
-      text += "\nChain of Custody: " + item.chainOfCustody;
-      text += "\nDescription: " + item.description;
-    });
-  }
-  return text;
+if (!caseData.name) {
+return "";
 }
+let text = buildCaseParagraph(caseData);
+if (caseData.evidence.length > 0) {
+text += "\n\nEvidence:";
+caseData.evidence.forEach(function (item, index) {
+text += "\n\nEvidence " + (index + 1) + ":";
+text += "\nSubmitter Name: " + item.submitterName;
+text += "\nDate: " + item.date;
+text += "\nTime: " + item.time;
+text += "\nName of Artifact: " + item.artifactName;
+text += "\nArtifact ID: " + item.artifactId;
+text += "\nCategory: " + item.category;
+text += "\nOrigin Details: " + item.originDetails;
+text += "\nCollector: " + item.collector;
+text += "\nCollection Method: " + item.collectionMethod;
+text += "\nChain of Custody: " + item.chainOfCustody;
+text += "\nDescription: " + item.description;
+});
+}
+return text;
+}
+
 
 //==== Getting the content ===
 function downloadFile () {

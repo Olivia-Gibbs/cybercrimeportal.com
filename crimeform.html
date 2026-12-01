@@ -25,7 +25,7 @@
     <section id="caseForm">
       <h2 class="text-center mb-3" id="caseFormTitle">Case Form</h2>
       <div class="text-center mb-4">
-        <img src="images/detective.jpg "alt =  "  Dective shilhouette on white background"  class="img-fluid" style="max-height: 200px;">
+          <img src="images/detective.jpg" alt="Detective silhouette on white background" class="img-fluid" style="max-height: 200px;">
       </div>
 
  <form id="caseFormElement" novalidate>
@@ -39,13 +39,13 @@
 <!-- Case ID -->
  <div class ="mb-3">
     <label for = "caseId" class ="form-label">Case Id </label>
-    <input type ="text" class = "form-contorl" id="caseId">
+  <input type="text" class="form-control" id="caseId">
     <div class="invalid-feedback"></div>
  </div>
 
  <!-- Classification -->
  <div class="mb-3">
-    <label for="classification"class="form-label"> Classification</label>
+    <label for="classification" class="form-label">Classification</label>
       <select class="form-select" id="classification">
             <option value="">Choose...</option>
             <option>Hacking</option>
@@ -185,7 +185,7 @@
 
 <!-- Category -->
   <div class="mb-3">
-          <label for="category" class=  "form-label">Category</label>
+         <label for="category" class="form-label">Category</label>
           <select class="form-select" id="category"></select>
             <option value="">Choose...</option>
             <option>Digital Device</option>
@@ -248,17 +248,21 @@
         If you would like to add more please click the Add More button. If you want to save your
         information click the download button. If you would like to go to a new case form select new case.
       </p>
-      <div class="btn-group mt-3">
+       <div class="btn-group mt-3">
         <button type="button" class="btn btn-secondary" id="addMoreBtn">Add More Evidence</button>
         <button type="button" class="btn btn-success" id="downloadBtn2">Download</button>
         <button type="button" class="btn btn-outline-primary" id="newCaseBtn2">New Case</button>
       </div>
     </section>
- </div>
 
- </main>
+  </main>
 
-   <script src="script.js"></script>
+  <script src="script.js"></script>
+  <script>
+    $(function () {
+      $("#nav-placeholder").load("navbar.html");
+    });
+  </script>
 </body>
 </html>
 
