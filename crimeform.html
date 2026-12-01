@@ -16,7 +16,6 @@
 <body>
     <a class="visually-hidden-focusable" href="#main-content">Skip to main content</a>  
 <div id="nav-placeholder"></div>
- <script src="script.js"></script>
 
  
 <main id="main-content" class="container py-5" style="max-width: 800px;">
@@ -263,16 +262,7 @@
 </body>
 </html>
 
-function buildCaseParagraph(caseData) {
-    letcrimeType = caseData.classification;
-    if(crimeType === "Other") {
-        crimeType = caseData.otherText;
-    }
-    return "Case" + caseData.name + "(ID " + caseData.id + ") is a " + crimeType +
-    "case marked" + caseData.severity + "severity with a status of " +
-    caseData.status + ". It was added by Agent" + caseData.agentName +
-    ".Notes: " + caseData.notes;
-}
+
 
 <script>
         $(function () {
