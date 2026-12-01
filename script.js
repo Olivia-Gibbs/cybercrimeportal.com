@@ -170,7 +170,7 @@ if (caseId === "" || !isNumbersOnly(caseId)) {
 
 //==== Part Three: Classifcation ===
 if ($("classification").value === "") {
-    showError($("classifi cation"), "Please choose a classification.");
+    showError($("classification"), "Please choose a classification.");
     isValid = false;
 } else {
     clearError($("classification"));
@@ -303,6 +303,8 @@ if ($("artifactId").value.trim()=== "") {
     }
   });
 
+return isValid;
+}
 
 
 //====Opening the evidencce form ====
@@ -351,7 +353,7 @@ $("evidenceFormElement").addEventListener("submit", function (event) {
   });
 
   showScreen("evidenceConfirmation");
-})}
+});
 
 //==== Buttons ===
 function newCase () {
@@ -363,7 +365,7 @@ function newCase () {
     showScreen("caseForm");
 }
 
-$("evidenceBtn1").addEventListener("click", openEvidneceForm);
+$("evidenceBtn1").addEventListener("click", openEvidenceForm);
 $("addMoreBtn").addEventListener("click", openEvidenceForm);
 $("newCaseBtn1").addEventListener("click", newCase);
 $("newCaseBtn2").addEventListener("click", newCase);
@@ -413,20 +415,6 @@ function downloadFile() {
   link.click();
   URL.revokeObjectURL(link.href);
 }
-
-//=== Checking for empty content ===
-if (!content.trim()) {
-    alert("Please submit a case first!");
-    return;
-}
-
-//=== Creating the Blob ===
-const blob = new Blob ([content], {type: "text/plain"});
-
-//==== Create temporrary link ===
-const link = document.createElement ("a");
-link.href = URL.createObjectURL (blob);
-link.download = "Case_" + currentCase.id + ".txt";
 
 //==== Trigger download ===
 link.click ();
