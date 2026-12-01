@@ -143,7 +143,6 @@ $("classification").addEventListener("change", function () {
 
 function validateCaseForm() {
   let isValid = true;
-}
 
 //==== Part One: Case Name ===
   const caseName = $("caseName").value.trim();
@@ -207,7 +206,8 @@ if (agentName === "" || !isLettersOnly(agentName)) {
   if (!checkLineRange($("caseNotes"), notesLimits.min, notesLimits.max)) {
     isValid = false;
   }
-
+ return isValid; 
+}
 
 function buildCaseParagraph(caseData) {
    let crimeType = caseData.classification;
@@ -398,8 +398,20 @@ return text;
 
 
 //==== Getting the content ===
-function downloadFile () {
-    const content = buildCaseText(currnetCase);
+function downloadFile() {
+  const content = buildCaseText(currentCase);
+
+  if (!content.trim()) {
+    alert("Please submit a case first!");
+    return;
+  }
+
+  const blob = new Blob([content], { type: "text/plain" });
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(blob);
+  link.download = "Case_" + currentCase.id + ".txt";
+  link.click();
+  URL.revokeObjectURL(link.href);
 }
 
 //=== Checking for empty content ===
