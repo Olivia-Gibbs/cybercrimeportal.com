@@ -26,7 +26,7 @@ function $(id) {
 
 //==== This function helps with all the responses on the forms that need letters only inputs ====
 function isLettersOnly(text) {
-  return /^[A-Za-z]+$/.test(text);
+  return /^[A-Za-z ]+$/.test(text);
 }
 
 //==== This function helps with all the responses on the forms that need numbers only responses ====
@@ -284,7 +284,7 @@ if ($("artifactId").value.trim()=== "") {
     showError($("artifactID"), "Please enter an Artifact ID."); 
     isValid = false;
 } else { 
-    clearError($("artifactID"));
+    clearError($("artifactId"));
 }
 
 //==== Category ====
